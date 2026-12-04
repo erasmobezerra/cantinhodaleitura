@@ -50,9 +50,9 @@ public class EmprestimoModel {
 
     @Override
     public String toString() {
-        return "model.EmprestimoModel{" +
-                "usuarioModel=" + usuarioModel.getNome() +
-                ", livroModel=" + livroModel.getTitulo() +
+        return "Emprestimo {" +
+                "usuario=" + usuarioModel.getNome() +
+                ", livro=" + livroModel.getTitulo() +
                 ", dataEmprestimo=" + dataEmprestimo +
                 ", dataPrevistaDevolucao=" + dataPrevistaDevolucao +
                 ", dataDevolucao=" + dataDevolucao +

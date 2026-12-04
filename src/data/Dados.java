@@ -73,7 +73,7 @@ public class Dados {
             new String[]{"9788551006320", "1793", "Niklas Natt och Dag"},
             new String[]{"9788580577266", "Para Todos os Garotos que Já Amei", "Jenny Han"},
             new String[]{"9788580578690", "P.S.: Ainda Amo Você", "Jenny Han"},
-            new String[]{"9788551006177", "O model.LivroModel de Líbero", "Alfredo Nugent Setubal"},
+            new String[]{"9788551006177", "O Livro de Líbero", "Alfredo Nugent Setubal"},
             new String[]{"9788551006528", "Terra Americana", "Jeanine Cummins"},
             new String[]{"9788551006443", "Você não merece ser feliz", "Daniel Furlan"},
             new String[]{"9788551006467", "Princípios Para O Sucesso", "Ray Dalio"},
