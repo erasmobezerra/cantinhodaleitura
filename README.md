@@ -38,7 +38,7 @@ Na **nova versão**, o trabalho avançou para as entregas 3 e 4:
 
 - [X] **Avaliação, documentação e entrega:** analisar a complexidade computacional das operações implementadas, realizar testes de desempenho com conjuntos de dados de tamanhos crescentes, comparar diferentes alternativas de implementação e entregar o código devidamente documentado, acompanhado do relatório final ([RELATORIO.md](RELATORIO.md)).
 
-- [ ] **Comitar as principais alterações no código:** para cada etapa de atualização, criar um commit com uma mensagem clara e descritiva na branch `desenvolvimento` para posterior mesclagem na branch principal.
+- [X] **Comitar as principais alterações no código:** para cada etapa de atualização, criar um commit com uma mensagem clara e descritiva na branch `desenvolvimento` para posterior mesclagem na branch principal.
 
 ---
 
