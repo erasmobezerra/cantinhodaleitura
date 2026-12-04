@@ -3,8 +3,10 @@ package ui;
 import java.util.Scanner;
 
 /**
- * Classe de Interface com o Usuário (UI) responsável por exibir o menu principal interativo,
- * gerenciar a navegação do sistema e direcionar as escolhas do usuário para as respectivas UIs especializadas.
+ * Classe de Interface com o Usuário (UI) responsável por exibir o menu
+ * principal interativo,
+ * gerenciar a navegação do sistema e direcionar as escolhas do usuário para as
+ * respectivas UIs especializadas.
  */
 public class MenuUI {
 
@@ -14,7 +16,8 @@ public class MenuUI {
     private final BibliotecaUI bibliotecaUI;
 
     /**
-     * Construtor que recebe as instâncias das UIs especializadas e o Scanner compartilhado.
+     * Construtor que recebe as instâncias das UIs especializadas e o Scanner
+     * compartilhado.
      */
     public MenuUI(LivroUI livroUI, UsuarioUI usuarioUI, BibliotecaUI bibliotecaUI, Scanner scanner) {
         this.livroUI = livroUI;
@@ -24,14 +27,15 @@ public class MenuUI {
     }
 
     /**
-     * Exibe o loop principal do sistema, apresentando as opções disponíveis no menu,
+     * Exibe o loop principal do sistema, apresentando as opções disponíveis no
+     * menu,
      * lendo a escolha do usuário e redirecionando para a ação correspondente.
      */
     public void executar() {
         while (true) {
-            System.out.println("=================================================");
-            System.out.println("      📚 BEM-VINDO AO CANTINHO DA LEITURA 📚      ");
-            System.out.println("=================================================");
+            System.out.println("==================================================");
+            System.out.println("         BEM-VINDO AO CANTINHO DA LEITURA         ");
+            System.out.println("==================================================");
 
             System.out.println("\n----------------- MENU PRINCIPAL ----------------");
             System.out.println(" [Empréstimos e Devoluções]");
@@ -80,7 +84,8 @@ public class MenuUI {
     }
 
     /**
-     * Exibe um submenu para decidir se o usuário deseja voltar ao menu principal ou encerrar.
+     * Exibe um submenu para decidir se o usuário deseja voltar ao menu principal ou
+     * encerrar.
      */
     private boolean retornarAoMenu() {
         while (true) {

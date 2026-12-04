@@ -8,7 +8,8 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Classe de Interface com o Usuário (UI) responsável por gerenciar a interação via console
+ * Classe de Interface com o Usuário (UI) responsável por gerenciar a interação
+ * via console
  * relacionada aos empréstimos e devoluções de livros da biblioteca.
  */
 public class BibliotecaUI {
@@ -18,7 +19,8 @@ public class BibliotecaUI {
     private final Scanner scanner;
 
     /**
-     * Construtor que recebe o serviço da biblioteca, a UI de livros e o Scanner compartilhado.
+     * Construtor que recebe o serviço da biblioteca, a UI de livros e o Scanner
+     * compartilhado.
      */
     public BibliotecaUI(BibliotecaService bibliotecaService, LivroUI livroUI, Scanner scanner) {
         this.bibliotecaService = bibliotecaService;
@@ -27,7 +29,8 @@ public class BibliotecaUI {
     }
 
     /**
-     * Fluxo de empréstimo: primeiro consulta e seleciona o livro (por ISBN, título ou autor)
+     * Fluxo de empréstimo: primeiro consulta e seleciona o livro (por ISBN, título
+     * ou autor)
      * e, em seguida, solicita o CPF do usuário para concluir o empréstimo.
      */
     public void emprestarLivro() {
@@ -78,12 +81,14 @@ public class BibliotecaUI {
         if (sucesso) {
             System.out.println("Empréstimo do livro \"" + livroSelecionado.getTitulo() + "\" realizado com sucesso!");
         } else {
-            System.out.println("Não foi possível realizar o empréstimo. Verifique se o CPF está cadastrado e sem pendências.");
+            System.out
+                    .println("Um usuário só pode ter um livro emprestado por vez. Verifique seus empréstimos ativos.");
         }
     }
 
     /**
-     * Interface interativa para registrar a devolução de um livro pelo CPF do usuário e ISBN do livro.
+     * Interface interativa para registrar a devolução de um livro pelo CPF do
+     * usuário e ISBN do livro.
      */
     public void devolverLivro() {
         System.out.print("\nDigite o CPF do usuário: ");
@@ -114,7 +119,8 @@ public class BibliotecaUI {
                     + "\n | Livro: " + e.getLivro().getTitulo()
                     + "\n | Empréstimo: " + e.getDataEmprestimo()
                     + "\n | Devolução prevista: " + e.getDataPrevistaDevolucao()
-                    + "\n | Devolução real: " + (e.getDataDevolucao() != null ? e.getDataDevolucao() : "Ainda não devolvido")
+                    + "\n | Devolução real: "
+                    + (e.getDataDevolucao() != null ? e.getDataDevolucao() : "Ainda não devolvido")
                     + "\n | Status: " + (e.isAtivo() ? "Ativo" : "Concluído"));
         }
     }
