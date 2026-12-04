@@ -9,9 +9,9 @@ public class LivroModel {
     private boolean disponivel;
 
     public LivroModel(String isbn, String titulo, String autor) {
-        this.isbn = isbn;
-        this.titulo = titulo;
-        this.autor = autor;
+        this.isbn = isbn != null ? isbn.trim() : "";
+        this.titulo = titulo != null ? titulo.trim() : "";
+        this.autor = autor != null ? autor.trim() : "";
         this.disponivel = true;
     }
 
@@ -37,7 +37,7 @@ public class LivroModel {
 
     @Override
     public String toString() {
-        return "\nmodel.LivroModel {" +
+        return "\nLivro {" +
                 "\n  ISBN: " + isbn +
                 "\n  Título: " + titulo +
                 "\n  Autor: " + autor +

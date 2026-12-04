@@ -7,8 +7,8 @@ public class UsuarioModel {
     private LivroModel livroModelEmprestado;
 
     public UsuarioModel(String nome, String cpf) {
-        this.nome = nome;
-        this.cpf = cpf;
+        this.nome = nome != null ? nome.trim() : "";
+        this.cpf = cpf != null ? cpf.trim() : "";
         this.livroModelEmprestado = null;
     }
 
@@ -26,30 +26,24 @@ public class UsuarioModel {
 
     @Override
     public String toString() {
-        return "\nmodel.UsuarioModel {" +
+        return "\nUsuario {" +
                 "\n  Nome: " + nome +
                 "\n  CPF: " + cpf +
-                "\n  model.LivroModel Emprestado: " + (livroModelEmprestado != null ? livroModelEmprestado : "Nenhum") +
+                "\n  Livro Emprestado: " + (livroModelEmprestado != null ? livroModelEmprestado.getTitulo() : "Nenhum") +
                 "\n}";
     }
 
     public void emprestarLivro(LivroModel livroModel) {
-        if (livroModel.isDisponivel()) {
+        if (livroModel != null && livroModel.isDisponivel()) {
             this.livroModelEmprestado = livroModel;
             livroModel.setDisponivel(false);
-            System.out.println(this.nome + " fez empréstimo do livroModel " + livroModel.getTitulo() + ".");
-        } else {
-            System.out.println("O livroModel " + livroModel.getTitulo() + " não está disponível para empréstimo. Boa leitura!");
         }
     }
 
     public void devolverLivro() {
         if (this.livroModelEmprestado != null) {
             this.livroModelEmprestado.setDisponivel(true);
-            System.out.println(this.nome + " devolveu o livro " + this.livroModelEmprestado.getTitulo() + ".");
             this.livroModelEmprestado = null;
-        } else {
-            System.out.println(this.nome + " não tem nenhum livro emprestado para devolver.");
         }
     }
 }
