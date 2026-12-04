@@ -4,94 +4,97 @@ import model.EmprestimoModel;
 import model.LivroModel;
 import model.UsuarioModel;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
+import java.util.List;
 
+/**
+ * Serviço responsável por gerenciar empréstimos, devoluções e o histórico da biblioteca.
+ * Utiliza Deque (ArrayDeque) como pilha para registrar e listar o histórico
+ * em ordem cronológica decrescente (do mais recente para o mais antigo).
+ */
 public class BibliotecaService {
 
-    // Lista que armazena o histórico e o estado de todos os empréstimos realizados
-    private final ArrayList<EmprestimoModel> emprestimoModels;
-    // Serviço responsável por gerenciar as operações e buscas de livros
+    // Pilha que armazena o histórico de empréstimos com o mais recente no topo
+    private final Deque<EmprestimoModel> historicoEmprestimos;
     private final LivroService livroService;
-    // Serviço responsável por gerenciar as operações e buscas de usuários
     private final UsuarioService usuarioService;
 
     /**
-     * Construtor que permite a injeção de dependências dos serviços de livro e usuário (padrão ideal para testes e reaproveitamento).
+     * Construtor que recebe os serviços de livros e usuários por injeção de dependência.
      */
     public BibliotecaService(LivroService livroService, UsuarioService usuarioService) {
-        this.emprestimoModels = new ArrayList<>();
+        this.historicoEmprestimos = new ArrayDeque<>();
         this.livroService = livroService;
         this.usuarioService = usuarioService;
     }
 
     /**
-     * Realiza o empréstimo de um livro para um usuário, validando se o usuário existe, se já não possui
-     * um livro emprestado, se o livro existe e se ele está disponível.
+     * Realiza o empréstimo de um livro para um usuário identificado pelo CPF,
+     * validando se o usuário existe, se não possui empréstimo ativo,
+     * se o livro existe e se está disponível.
      */
-    public boolean emprestarLivro(String nomeUsuario, String isbnLivro) {
-        // Busca o usuário pelo nome cadastrado
-        UsuarioModel usuario = usuarioService.buscarUsuarioPorNome(nomeUsuario);
-        // Valida se o usuário existe ou se já tem algum livro emprestado (retorna falso caso afirmativo)
-        if (usuario == null || usuario.getLivroEmprestado() != null) return false;
+    public boolean emprestarLivro(String cpfUsuario, String isbnLivro) {
+        UsuarioModel usuario = usuarioService.buscarUsuarioPorCpf(cpfUsuario);
+        if (usuario == null || usuario.getLivroEmprestado() != null) {
+            return false;
+        }
 
-        // Busca o livro utilizando o ISBN informado
         LivroModel livro = livroService.buscarLivroPorIsbn(isbnLivro);
-        // Valida se o livro existe ou se já está emprestado/indisponível
-        if (livro == null || !livro.isDisponivel()) return false;
+        if (livro == null || !livro.isDisponivel()) {
+            return false;
+        }
 
-        // Cria o registro do empréstimo vinculando o usuário e o livro
         EmprestimoModel emprestimo = new EmprestimoModel(usuario, livro);
-        // Adiciona o empréstimo à lista geral da biblioteca
-        emprestimoModels.add(emprestimo);
-        // Atualiza o estado do usuário para refletir que ele pegou um livro emprestado
+        // Insere no topo da pilha em O(1) para manter os empréstimos mais recentes primeiro
+        historicoEmprestimos.push(emprestimo);
         usuario.emprestarLivro(livro);
         return true;
     }
 
     /**
-     * Realiza a devolução de um livro emprestado por um usuário, validando se ambos existem,
-     * se o usuário realmente está com o livro e se há um empréstimo ativo correspondente.
+     * Realiza a devolução de um livro emprestado por um usuário identificado pelo CPF,
+     * atualizando o histórico e liberando tanto o livro quanto o usuário.
      */
-    public boolean devolverLivro(String nomeUsuario, String isbnLivro) {
-        // Busca o usuário pelo nome
-        UsuarioModel usuario = usuarioService.buscarUsuarioPorNome(nomeUsuario);
-        // Valida se o usuário existe e se possui algum livro emprestado
-        if (usuario == null || usuario.getLivroEmprestado() == null) return false;
+    public boolean devolverLivro(String cpfUsuario, String isbnLivro) {
+        UsuarioModel usuario = usuarioService.buscarUsuarioPorCpf(cpfUsuario);
+        if (usuario == null || usuario.getLivroEmprestado() == null) {
+            return false;
+        }
 
-        // Busca o livro pelo ISBN
         LivroModel livro = livroService.buscarLivroPorIsbn(isbnLivro);
-        // Valida se o livro existe no sistema
-        if (livro == null) return false;
+        if (livro == null) {
+            return false;
+        }
 
-        // Busca o registro de empréstimo ativo que vincula este usuário a este livro específico
         EmprestimoModel emprestimoAtivo = buscarEmprestimoAtivo(usuario, livro);
-        // Se não encontrar um empréstimo ativo válido, interrompe a operação
-        if (emprestimoAtivo == null) return false;
+        if (emprestimoAtivo == null) {
+            return false;
+        }
 
-        // Marca o empréstimo como finalizado/devolvido
         emprestimoAtivo.registrarDevolucao();
-        // Torna o livro disponível novamente no sistema
-        livro.setDisponivel(true);
-        // Remove a referência do livro emprestado no perfil do usuário
         usuario.devolverLivro();
         return true;
     }
 
     /**
-     * Retorna a lista completa de empréstimos registrados na biblioteca.
+     * Retorna uma cópia da lista de empréstimos ordenados do mais recente para o mais antigo.
+     * Percorre a ArrayDeque sem usar pop(), preservando todo o histórico registrado.
      */
-    public ArrayList<EmprestimoModel> listarEmprestimos() {
-        return emprestimoModels;
+    public List<EmprestimoModel> listarEmprestimos() {
+        return new ArrayList<>(historicoEmprestimos);
     }
 
     /**
-     * Método auxiliar (privado) para encontrar um empréstimo ativo específico combinando o usuário e o livro.
-     * Utiliza Stream API para filtrar a lista de empréstimos.
+     * Busca o empréstimo ativo que vincula o usuário ao livro informado.
      */
     private EmprestimoModel buscarEmprestimoAtivo(UsuarioModel usuario, LivroModel livro) {
-        return emprestimoModels.stream()
-                .filter(e -> e.isAtivo() && e.getUsuario() == usuario && e.getLivro() == livro)
-                .findFirst()
-                .orElse(null);
+        for (EmprestimoModel emprestimo : historicoEmprestimos) {
+            if (emprestimo.isAtivo() && emprestimo.getUsuario() == usuario && emprestimo.getLivro() == livro) {
+                return emprestimo;
+            }
+        }
+        return null;
     }
 }
