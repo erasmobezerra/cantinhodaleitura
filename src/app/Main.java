@@ -9,30 +9,29 @@ import ui.LivroUI;
 import ui.MenuUI;
 import ui.UsuarioUI;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        // Inicializa as camadas de serviço responsáveis pelas regras de negócio de Livros e Usuários
+        // Scanner único compartilhado por todas as telas de console
+        Scanner scanner = new Scanner(System.in);
+
+        // Inicializa as camadas de serviço responsáveis pelas regras de negócio
         LivroService livroService = new LivroService();
         UsuarioService usuarioService = new UsuarioService();
-
-        // Inicializa o serviço principal da biblioteca, injetando as dependências de livros e usuários
         BibliotecaService bibliotecaService = new BibliotecaService(livroService, usuarioService);
 
-        // Inicializa as interfaces de usuário (UI) específicas para cada domínio, injetando seus respectivos serviços
-        LivroUI livroUI = new LivroUI(livroService);
-        UsuarioUI usuarioUI = new UsuarioUI(usuarioService);
-        BibliotecaUI bibliotecaUI = new BibliotecaUI(bibliotecaService);
+        // Inicializa as interfaces de console injetando os serviços e o Scanner
+        LivroUI livroUI = new LivroUI(livroService, scanner);
+        UsuarioUI usuarioUI = new UsuarioUI(usuarioService, scanner);
+        BibliotecaUI bibliotecaUI = new BibliotecaUI(bibliotecaService, livroUI, scanner);
 
-        // Instancia a classe utilitária responsável por carregar dados iniciais (mock/seed)
+        // Popula o sistema com dados iniciais para demonstração
         Dados dados = new Dados();
-
-        // Popula o sistema com dados iniciais utilizando os serviços de usuário e livro
         dados.popularBiblioteca(usuarioService, livroService);
 
-        // Configura a interface do menu principal integrando todas as UIs parciais
-        MenuUI menu = new MenuUI(livroUI, usuarioUI, bibliotecaUI);
-
-        // Inicia a execução da aplicação exibindo o menu interativo para o usuário
+        // Inicia o menu principal interativo
+        MenuUI menu = new MenuUI(livroUI, usuarioUI, bibliotecaUI, scanner);
         menu.executar();
     }
 }
